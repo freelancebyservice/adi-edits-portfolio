@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Adi Edits Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+
+body{
+
+background:
+radial-gradient(circle at top,#164e63,#020617 70%);
+
+color:white;
+
+}
+
+
+/* LOGIN */
+
+#login{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+
+.login-box{
+
+width:350px;
+padding:40px;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+box-shadow:0 0 50px #22c55e55;
+
+}
+
+
+.login-box h1{
+
+text-align:center;
+color:#22c55e;
+margin-bottom:20px;
+
+}
+
+
+input{
+
+width:100%;
+padding:15px;
+margin:10px 0;
+
+background:#020617;
+color:white;
+
+border:0;
+border-radius:10px;
+
+}
+
+
+button{
+
+width:100%;
+padding:15px;
+
+background:#22c55e;
+border:0;
+border-radius:10px;
+
+font-weight:bold;
+cursor:pointer;
+
+}
+
+
+
+
+
+/* MAIN */
+
+
+#main{
+
+display:none;
+
+}
+
+
+header{
+
+height:70vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+}
+
+
+header h1{
+
+font-size:65px;
+
+background:linear-gradient(90deg,#22c55e,#38bdf8);
+
+-webkit-background-clip:text;
+color:transparent;
+
+}
+
+
+header p{
+
+font-size:22px;
+color:#cbd5e1;
+margin-top:20px;
+
+}
+
+
+
+.container{
+
+width:90%;
+max-width:1200px;
+margin:auto;
+
+}
+
+
+
+
+/* ABOUT */
+
+
+.about{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+
+align-items:center;
+
+margin:80px 0;
+
+}
+
+
+.about img{
+
+width:100%;
+border-radius:30px;
+
+}
+
+
+.about h1{
+
+color:#22c55e;
+font-size:50px;
+
+}
+
+
+.about p{
+
+font-size:19px;
+line-height:1.7;
+color:#cbd5e1;
+
+}
+
+
+.tags span{
+
+display:inline-block;
+
+background:#22c55e;
+
+color:black;
+
+padding:10px 18px;
+
+border-radius:30px;
+
+margin:8px;
+
+}
+
+
+
+
+
+/* PRICE */
+
+
+.price-box{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+margin:50px 0;
+
+}
+
+
+.price{
+
+background:rgba(255,255,255,.08);
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+border:1px solid #ffffff20;
+
+transition:.3s;
+
+}
+
+
+.price:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 50px #22c55e55;
+
+}
+
+
+.price h1{
+
+color:#22c55e;
+
+}
+
+
+
+
+/* PORTFOLIO */
+
+
+.portfolio-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:35px;
+
+padding:40px 0;
+
+}
+
+
+
+.card{
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(34,197,94,.35);
+
+border-radius:25px;
+
+overflow:hidden;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:0 15px 40px #0008;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 25px 60px #22c55e55;
+
+}
+
+
+
+.thumb{
+
+height:430px;
+
+position:relative;
+
+overflow:hidden;
+
+background:#020617;
+
+border-bottom:1px solid #22c55e55;
+
+}
+
+
+
+.thumb img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:.5s;
+
+}
+
+
+
+.card:hover img{
+
+transform:scale(1.08);
+
+}
+
+
+
+
+.play{
+
+width:85px;
+height:85px;
+
+background:#22c55e;
+
+color:black;
+
+border-radius:50%;
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:35px;
+
+box-shadow:0 0 30px #22c55e;
+
+}
+
+
+
+.info{
+
+padding:20px;
+text-align:center;
+
+}
+
+
+.info h3{
+
+color:#22c55e;
+
+}
+
+
+
+/* POPUP */
+
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+inset:0;
+
+background:#000d;
+
+backdrop-filter:blur(15px);
+
+z-index:999;
+
+}
+
+
+
+.modal-box{
+
+width:90%;
+max-width:900px;
+
+margin:40px auto;
+
+animation:zoom .3s;
+
+}
+
+
+
+@keyframes zoom{
+
+from{
+transform:scale(.7);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+
+
+iframe{
+
+width:100%;
+height:600px;
+
+border:0;
+
+border-radius:20px;
+
+}
+
+
+
+.close{
+
+font-size:45px;
+cursor:pointer;
+float:right;
+
+}
+
+
+
+
+
+/* CONTACT */
+
+
+.contact{
+
+text-align:center;
+padding:70px;
+
+}
+
+
+.whatsapp{
+
+background:#22c55e;
+
+color:black;
+
+padding:18px 35px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+
+
+@media(max-width:900px){
+
+.portfolio-grid,
+.price-box,
+.about{
+
+grid-template-columns:1fr;
+
+}
+
+
+.thumb{
+
+height:500px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- LOGIN -->
+
+
+<div id="login">
+
+<div class="login-box">
+
+<h1>ADI EDITS</h1>
+
+<input placeholder="Username">
+
+<input placeholder="Password">
+
+
+<button onclick="login()">
+
+Enter Portfolio
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div id="main">
+
+
+
+<header>
+
+<div>
+
+<h1>Professional Video Editor</h1>
+
+<p>
+Make Your Video 20X Better With Cinematic Editing
+</p>
+
+</div>
+
+</header>
+
+
+
+
+<div class="container">
+
+
+
+<section class="about">
+
+
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d">
+
+
+<div>
+
+<h1>About Me</h1>
+
+
+<p>
+
+I am a video editor with
+<b>1.5+ years experience</b>.
+
+I create premium videos with smooth motion graphics,
+professional color grading and powerful sound effects.
+
+I turn simple footage into engaging content.
+
+</p>
+
+
+<div class="tags">
+
+<span>🎨 Color Grading</span>
+
+<span>⚡ Motion Graphics</span>
+
+<span>🔊 SFX</span>
+
+<span>🎬 Editing</span>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<h1>Editing Packages</h1>
+
+
+<div class="price-box">
+
+
+<div class="price">
+<h2>Basic</h2>
+<h1>₹399</h1>
+<p>Short Video Edit</p>
+</div>
+
+
+<div class="price">
+<h2>Standard</h2>
+<h1>₹799</h1>
+<p>YouTube Edit</p>
+</div>
+
+
+<div class="price">
+<h2>Premium</h2>
+<h1>₹1499</h1>
+<p>Cinematic Edit</p>
+</div>
+
+
+</div>
+
+
+
+
+<h1 style="text-align:center">
+
+My Premium Work
+
+</h1>
+
+
+
+
+<div class="portfolio-grid">
+
+
+<!-- VIDEO CARDS -->
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/186HU3IB69FOnJFhlHvF7js7a6EX6r9dA/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=186HU3IB69FOnJFhlHvF7js7a6EX6r9dA">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 1</h3></div>
+
+</div>
+
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/1lyM3EeGVsQLxjzajcpmPaWtJVRrWwttp/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=1lyM3EeGVsQLxjzajcpmPaWtJVRrWwttp">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 2</h3></div>
+
+</div>
+
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/1bEI6BRqCLLIO7JlUwdEHY_xTvjrnFK5F/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=1bEI6BRqCLLIO7JlUwdEHY_xTvjrnFK5F">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 3</h3></div>
+
+</div>
+
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/1k10yHiZ2__8VOQWtyKWYxYBWN-f0mMN5/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=1k10yHiZ2__8VOQWtyKWYxYBWN-f0mMN5">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 4</h3></div>
+
+</div>
+
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/1WT4C-8P0Z2O0vCgJzPw8XXtXQciS2bfO/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=1WT4C-8P0Z2O0vCgJzPw8XXtXQciS2bfO">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 5</h3></div>
+
+</div>
+
+
+
+<div class="card" onclick="openVideo('https://drive.google.com/file/d/1albW7blb2ZZ0i7W5XeQdMaDVukuObllk/preview')">
+
+<div class="thumb">
+
+<img src="https://drive.google.com/thumbnail?id=1albW7blb2ZZ0i7W5XeQdMaDVukuObllk">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info"><h3>Project 6</h3></div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="contact">
+
+<h1>Let's Work Together</h1>
+
+<br>
+
+<a class="whatsapp"
+href="https://wa.me/+919373739459">
+
+WhatsApp Me
+
+</a>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div id="modal" class="modal">
+
+<div class="modal-box">
+
+<div class="close" onclick="closeVideo()">×</div>
+
+<iframe id="player"></iframe>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<script>
+
+
+function login(){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+}
+
+
+
+function openVideo(url){
+
+document.getElementById("modal").style.display="block";
+
+document.getElementById("player").src=url;
+
+}
+
+
+function closeVideo(){
+
+document.getElementById("modal").style.display="none";
+
+document.getElementById("player").src="";
+
+}
+
+
+</script>
+
+
+</body>
+</html>
